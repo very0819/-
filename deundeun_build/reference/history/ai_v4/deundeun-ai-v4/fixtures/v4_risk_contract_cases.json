@@ -1,0 +1,2594 @@
+{
+  "contract": "v4",
+  "synthetic": true,
+  "expectation_scope": "개정 프롬프트 §4의 날짜별 구현 기본안. factors의 정확한 문구는 고정하지 않는다.",
+  "cases": [
+    {
+      "case_id": "adult_income_unknown_pending",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": 4,
+        "voucher_balance": null,
+        "adult_model_eligible": true,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 1,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "PENDING"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 6,
+          "projected_risk": 37
+        },
+        "2026-12-23": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-24": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-25": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-26": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-27": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-28": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        }
+      }
+    },
+    {
+      "case_id": "adult_income_unknown_approved",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": 4,
+        "voucher_balance": null,
+        "adult_model_eligible": true,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-23": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-24": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-25": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-26": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-27": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-28": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        }
+      }
+    },
+    {
+      "case_id": "adult_income_unknown_cancelled_gap",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": 4,
+        "voucher_balance": null,
+        "adult_model_eligible": true,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 6,
+          "projected_risk": 37
+        },
+        "2026-12-23": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-24": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-25": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-26": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-27": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-28": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        }
+      }
+    },
+    {
+      "case_id": "adult_partial_schedule",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": 4,
+        "voucher_balance": null,
+        "adult_model_eligible": true,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 1,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 6,
+          "projected_risk": 37
+        },
+        "2026-12-23": {
+          "baseline_risk": 6,
+          "projected_risk": null
+        },
+        "2026-12-24": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-25": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-26": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-27": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-28": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        }
+      }
+    },
+    {
+      "case_id": "adult_health_unknown",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": null,
+        "voucher_balance": null,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-23": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-24": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-25": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-26": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-27": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-28": {
+          "baseline_risk": null,
+          "projected_risk": null
+        }
+      }
+    },
+    {
+      "case_id": "adult_sos_without_score_override",
+      "risk_input": {
+        "household_id": 101,
+        "risk_model_type": "ADULT",
+        "age": 43,
+        "age_band": 3,
+        "household_size": 3,
+        "household_size_band": 3,
+        "income_band": null,
+        "self_rated_health": 4,
+        "voucher_balance": null,
+        "adult_model_eligible": true,
+        "sos_active": true
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 1,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "PENDING"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 6,
+          "projected_risk": 37
+        },
+        "2026-12-23": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-24": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-25": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-26": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-27": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        },
+        "2026-12-28": {
+          "baseline_risk": 6,
+          "projected_risk": 2
+        }
+      }
+    },
+    {
+      "case_id": "child_verified_zero_voucher",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": 2,
+        "household_size_band": 2,
+        "income_band": 2,
+        "self_rated_health": null,
+        "voucher_balance": 0,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 1,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "PLANNED"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 30,
+          "projected_risk": 46
+        },
+        "2026-12-23": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-24": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-25": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-26": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-27": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-28": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        }
+      }
+    },
+    {
+      "case_id": "child_unknown_voucher",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": 2,
+        "household_size_band": 2,
+        "income_band": 2,
+        "self_rated_health": null,
+        "voucher_balance": null,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 1,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "PLANNED"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 30,
+          "projected_risk": 46
+        },
+        "2026-12-23": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-24": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-25": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-26": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-27": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        },
+        "2026-12-28": {
+          "baseline_risk": 30,
+          "projected_risk": 6
+        }
+      }
+    },
+    {
+      "case_id": "child_income_unknown",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": 2,
+        "household_size_band": 2,
+        "income_band": null,
+        "self_rated_health": null,
+        "voucher_balance": 0,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-23": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-24": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-25": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-26": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-27": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-28": {
+          "baseline_risk": null,
+          "projected_risk": null
+        }
+      }
+    },
+    {
+      "case_id": "child_low_income_size_unknown",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": null,
+        "household_size_band": null,
+        "income_band": 2,
+        "self_rated_health": null,
+        "voucher_balance": 0,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-23": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-24": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-25": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-26": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-27": {
+          "baseline_risk": null,
+          "projected_risk": null
+        },
+        "2026-12-28": {
+          "baseline_risk": null,
+          "projected_risk": null
+        }
+      }
+    },
+    {
+      "case_id": "child_group3_size_unknown",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": null,
+        "household_size_band": null,
+        "income_band": 3,
+        "self_rated_health": null,
+        "voucher_balance": 0,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 1,
+          "shortage": 2,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 20,
+          "projected_risk": 44
+        },
+        "2026-12-23": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        },
+        "2026-12-24": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        },
+        "2026-12-25": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        },
+        "2026-12-26": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        },
+        "2026-12-27": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        },
+        "2026-12-28": {
+          "baseline_risk": 20,
+          "projected_risk": 4
+        }
+      }
+    },
+    {
+      "case_id": "child_zero_is_score",
+      "risk_input": {
+        "household_id": 201,
+        "risk_model_type": "CHILD",
+        "age": 11,
+        "age_band": null,
+        "household_size": 2,
+        "household_size_band": 2,
+        "income_band": 5,
+        "self_rated_health": null,
+        "voucher_balance": 0,
+        "adult_model_eligible": false,
+        "sos_active": false
+      },
+      "days": [
+        {
+          "date": "2026-12-22",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "covered": 2,
+          "shortage": 1,
+          "planned": 0,
+          "pending": 0,
+          "slots": [
+            {
+              "meal_slot": "BREAKFAST",
+              "need": "NEED",
+              "slot_state": "GAP"
+            },
+            {
+              "meal_slot": "LUNCH",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            },
+            {
+              "meal_slot": "DINNER",
+              "need": "NEED",
+              "slot_state": "COVERED_SERVICE"
+            }
+          ]
+        }
+      ],
+      "expected_scores": {
+        "2026-12-22": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-23": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-24": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-25": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-26": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-27": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        },
+        "2026-12-28": {
+          "baseline_risk": 0,
+          "projected_risk": 0
+        }
+      }
+    }
+  ]
+}

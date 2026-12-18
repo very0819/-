@@ -1,0 +1,97 @@
+/* 06_DESIGN.md §2~§4. 색·글자 크기·누르는 곳 크기는 여기에만 값을 쓴다. 다른 파일은 var()로만 쓴다. */
+:root {
+  /* §2.1 기본 팔레트 */
+  --c-mosi: #EDF1EE;
+  --c-baekja: #FBFCFA;
+  --c-meok: #1D2A24;
+  --c-meok-soft: #4B5A52;
+  --c-jjok: #244A7C;
+  --c-jjok-pale: #DCE5F0;
+  --c-dancheong: #B8361C;
+  --c-line: #C5D0C9;
+
+  /* §2.2 위험 단계 색 (관제 웹) */
+  --risk-high-bg: #B8361C;
+  --risk-high-fg: #FFFFFF;
+  --risk-medium-bg: #F6E7C4;
+  --risk-medium-fg: #6E4600;
+  --risk-low-bg: #E1EEE6;
+  --risk-low-fg: #2E6B4F;
+  --risk-unknown-bg: #FBFCFA;
+  --risk-unknown-fg: #4B5A52;
+  --risk-unknown-border: #8A958F;
+
+  /* 창 뒤를 덮는 막 (표에 없는 값은 이것과 그림자뿐) */
+  --c-scrim: rgba(29, 42, 36, 0.45);
+  --shadow-sheet: 0 -8px 24px rgba(29, 42, 36, 0.18);
+
+  /* §3 글꼴 */
+  --font-body: "NanumSquare Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: "Gowun Batang", "AppleMyungjo", serif;
+
+  /* §3.1 글자 크기: 수혜자 기본 */
+  --fs-small: 16px;
+  --lh-small: 24px;
+  --fs-body: 18px;
+  --lh-body: 28px;
+  --fs-sub: 22px;
+  --lh-sub: 30px;
+  --fs-title: 26px;
+  --lh-title: 34px;
+  --fs-greet: 30px;
+  --lh-greet: 40px;
+  --fs-num: 34px;
+  --lh-num: 40px;
+
+  /* §4 간격(4px 단위)·모서리·누르는 곳 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --r-btn: 12px;
+  --r-input: 10px;
+  --r-badge: 6px;
+  --r-sheet: 20px;
+  --tap-min: 56px;
+}
+
+/* "글씨 크게": <html class="is-large"> 하나로 바꾼다 */
+html.is-large {
+  --fs-small: 20px;
+  --lh-small: 30px;
+  --fs-body: 22px;
+  --lh-body: 34px;
+  --fs-sub: 26px;
+  --lh-sub: 36px;
+  --fs-title: 30px;
+  --lh-title: 40px;
+  --fs-greet: 34px;
+  --lh-greet: 46px;
+  --fs-num: 40px;
+  --lh-num: 48px;
+}
+
+/* 관제 웹 (PC 1280~1920px) */
+.theme-admin {
+  --fs-small: 13px;
+  --lh-small: 18px;
+  --fs-body: 15px;
+  --lh-body: 22px;
+  --fs-sub: 17px;
+  --lh-sub: 24px;
+  --fs-title: 22px;
+  --lh-title: 28px;
+  --fs-num: 28px;
+  --lh-num: 32px;
+  --tap-min: 40px;
+}
+
+/* 기관 화면 (§7) */
+.theme-inst {
+  --fs-body: 20px;
+  --lh-body: 30px;
+}

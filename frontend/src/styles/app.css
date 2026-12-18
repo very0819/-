@@ -1,0 +1,541 @@
+/* 수혜자 웹 (06_DESIGN.md §5). 휴대폰 우선, 내용 폭 최대 480px. 띠(가로 전체 폭 구역)로 나눈다. */
+.app-root {
+  min-height: 100vh;
+  background: var(--c-mosi);
+}
+
+.app-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--c-mosi);
+}
+
+.app-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 var(--s-4);
+}
+
+.app-brand {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 800;
+}
+
+.demo-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s-2);
+  min-height: 32px;
+  padding: var(--s-1) var(--s-4);
+  background: var(--c-baekja);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--c-meok-soft);
+}
+
+.app-main {
+  flex: 1;
+  padding-bottom: var(--s-6);
+}
+
+.tabbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 64px;
+  border-top: 1px solid var(--c-line);
+  background: var(--c-baekja);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 64px;
+  color: var(--c-meok-soft);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-decoration: none;
+}
+
+.tab--active {
+  color: var(--c-meok);
+  font-weight: 800;
+}
+
+.tab__bar {
+  width: 24px;
+  height: 3px;
+  background: transparent;
+}
+
+.tab--active .tab__bar {
+  background: var(--c-jjok);
+}
+
+.tab svg {
+  display: block;
+}
+
+/* 띠 */
+.band {
+  padding: var(--s-6) var(--s-4);
+}
+
+.band--paper {
+  background: var(--c-baekja);
+}
+
+.band > * + * {
+  margin-top: var(--s-3);
+}
+
+.band > h2 + *,
+.band > h1 + * {
+  margin-top: var(--s-2);
+}
+
+.stack > * + * {
+  margin-top: var(--s-3);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--s-6);
+}
+
+.greet {
+  font-family: var(--font-serif);
+  font-size: var(--fs-greet);
+  line-height: var(--lh-greet);
+  font-weight: 700;
+}
+
+/* 홈: 세 그릇 */
+.bowls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+}
+
+.bowl-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.bowl-cell h3 {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+}
+
+.bowl {
+  display: inline-block;
+  width: var(--bowl-size, 88px);
+  line-height: 0;
+}
+
+.bowl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bowl__fill {
+  fill: var(--c-jjok);
+}
+
+.bowl__mound {
+  fill: var(--c-baekja);
+  stroke: var(--c-meok);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.bowl__mound-dashed {
+  fill: none;
+  stroke: var(--c-jjok);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+}
+
+.bowl__line {
+  fill: none;
+  stroke: var(--c-meok);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.bowl__foot {
+  fill: none;
+  stroke: var(--c-meok);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* 상태가 바뀌어 다시 조회했을 때만 채움이 아래에서 위로 차오른다 */
+.bowl--rise .bowl__fill {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bowl-rise 0.4s ease-out;
+}
+
+@keyframes bowl-rise {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.next-support {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
+  margin-top: var(--s-6);
+}
+
+/* 식사 체크 버튼 */
+.mealcheck > * + * {
+  margin-top: var(--s-3);
+}
+
+.btn--sos {
+  min-height: 72px;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sos-box {
+  padding: var(--s-4);
+  border-left: 6px solid var(--c-dancheong);
+  background: var(--c-baekja);
+  overflow: hidden;
+  animation: sos-unfold 0.25s ease-out;
+}
+
+.sos-box > * + * {
+  margin-top: var(--s-3);
+}
+
+@keyframes sos-unfold {
+  from {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  to {
+    max-height: 400px;
+    opacity: 1;
+  }
+}
+
+/* 바우처 */
+.voucher__bar {
+  height: 8px;
+  background: var(--c-line);
+}
+
+.voucher__fill {
+  height: 8px;
+  background: var(--c-jjok);
+}
+
+.low-balance {
+  padding-left: var(--s-3);
+  border-left: 6px solid var(--c-dancheong);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.btn-row > .btn {
+  flex: 1 1 180px;
+}
+
+/* 줄 모양 목록(식사처·신청 내역): 카드와 그림자를 쓰지 않는다 */
+.rows > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.rows__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.rows__main > * + * {
+  margin-top: var(--s-1);
+}
+
+.rows .btn {
+  min-height: 48px;
+}
+
+/* 밑줄형 탭 */
+.subtabs {
+  display: flex;
+  gap: var(--s-4);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-baekja);
+}
+
+.subtab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  border-bottom: 3px solid transparent;
+  color: var(--c-meok-soft);
+  text-decoration: none;
+}
+
+.subtab--active {
+  border-bottom-color: var(--c-jjok);
+  color: var(--c-meok);
+  font-weight: 800;
+}
+
+/* 식사처 */
+.chips {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-bottom: var(--s-1);
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: transparent;
+}
+
+.chip--active {
+  background: var(--c-jjok-pale);
+  color: var(--c-jjok);
+  font-weight: 800;
+}
+
+.map {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--c-jjok-pale);
+}
+
+.map__pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: var(--c-jjok);
+}
+
+.map__pin--center {
+  color: var(--c-meok);
+}
+
+.map__label {
+  position: absolute;
+  left: var(--s-2);
+  bottom: var(--s-2);
+  padding: 0 var(--s-2);
+  background: var(--c-baekja);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.empty-state {
+  padding: var(--s-8) var(--s-4);
+  text-align: center;
+}
+
+.empty-state > * + * {
+  margin-top: var(--s-3);
+}
+
+.empty-state .bowl {
+  --bowl-size: 64px;
+}
+
+/* 식사 신청: 한 화면에 질문 하나 */
+.wizard__progress {
+  height: 4px;
+  background: var(--c-line);
+}
+
+.wizard__progress-fill {
+  height: 4px;
+  background: var(--c-jjok);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-btn);
+  background: var(--c-baekja);
+  text-align: left;
+}
+
+.choice--selected {
+  border-color: var(--c-jjok);
+  background: var(--c-jjok-pale);
+  font-weight: 800;
+}
+
+.choice > span > * + * {
+  display: block;
+}
+
+.wizard__nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.daygrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-1);
+}
+
+.daygrid__head {
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--c-meok-soft);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 0;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-input);
+  background: var(--c-baekja);
+}
+
+.day--off {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.day--selected {
+  border-color: var(--c-jjok);
+  background: var(--c-jjok-pale);
+  font-weight: 800;
+}
+
+.day--today {
+  text-decoration: underline;
+}
+
+.weekday-picks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-1);
+}
+
+.weekday-picks .day {
+  min-height: var(--tap-min);
+}
+
+.result-list > li {
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+/* 내 신청: 7일 식사 계획표 */
+.plan-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 40px);
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+}
+
+.plan-row .bowl {
+  --bowl-size: 32px;
+}
+
+.plan-head {
+  color: var(--c-meok-soft);
+  font-size: var(--fs-small);
+}
+
+/* 로그인 */
+.login {
+  padding: var(--s-12) var(--s-4) var(--s-8);
+}
+
+.login > * + * {
+  margin-top: var(--s-4);
+}
+
+.login__title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+.quick {
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--c-line);
+}
+
+.quick__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 400px) {
+  .quick__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.attend-code {
+  letter-spacing: 0.1em;
+  font-size: var(--fs-num);
+  text-align: left;
+}

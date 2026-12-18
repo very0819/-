@@ -1,0 +1,9 @@
+# 이 파일을 저장소 맨 위에 .gitignore 이름으로 복사한다
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/sql/03_seed_test.sql
+# 키·비밀번호를 채운 시드·검증 SQL 복사본은 저장소 밖에 둔다(01_SETUP.md §3)
+*_filled.sql
